@@ -7,6 +7,18 @@ import { Input } from "@workspace/ui/components/input";
 import { Eye, EyeOff } from "lucide-react";
 import { storeSession } from "../../lib/auth";
 
+const IS_DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+const STAFF_PORTAL_URL =
+  process.env.NEXT_PUBLIC_STAFF_URL ||
+  (IS_DEMO
+    ? "https://musicgear-demo-staff.cafe-translate.workers.dev"
+    : "https://musicgear-staff.thunderwolf2209.workers.dev");
+const ADMIN_PORTAL_URL =
+  process.env.NEXT_PUBLIC_ADMIN_URL ||
+  (IS_DEMO
+    ? "https://musicgear-demo-admin.cafe-translate.workers.dev"
+    : "https://musicgear-admin.thunderwolf2209.workers.dev");
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,8 +30,7 @@ export default function LoginPage() {
 
   const callbackUrl = searchParams.get("callbackUrl") || "/";
 
-  const handleCredentialsLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const loginWithCredentials = async (loginEmail: string, loginPassword: string) => {
     setError("");
     setLoading(true);
     
@@ -27,7 +38,7 @@ export default function LoginPage() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
       });
       
       if (!res.ok) {
@@ -48,9 +59,20 @@ export default function LoginPage() {
     }
   };
 
+  const handleCredentialsLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await loginWithCredentials(email, password);
+  };
+
+  const handleFastDemoCustomer = async () => {
+    setEmail("customer@musicgear.com");
+    setPassword("password123");
+    await loginWithCredentials("customer@musicgear.com", "password123");
+  };
+
   const handleGoogleLogin = () => {
     const kindeIssuer = process.env.NEXT_PUBLIC_KINDE_ISSUER_URL || "https://musicgear.kinde.com";
-    const clientId = process.env.NEXT_PUBLIC_KINDE_CLIENT_ID || "";
+    const clientId = process.env.NEXT_PUBLIC_KINDE_CLIENT_ID || "ed22eb113b904bec84191ea3486b9722";
     const redirectUri = `${window.location.origin}/auth/callback`;
     const connectionId = "conn_019ee5d95bfd2150cca15e493509718b";
     const authUrl = `${kindeIssuer}/oauth2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=openid+profile+email&connection_id=${connectionId}&prompt=login`;
@@ -61,8 +83,19 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-svh p-6 bg-background">
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold">เข้าสู่ระบบ</h1>
-          <p className="text-sm text-muted-foreground">เพื่อประสบการณ์การช้อปปิ้งที่ดีที่สุด</p>
+          <h1 className="text-2xl font-bold">
+            เข้าสู่ระบบ
+            {IS_DEMO && (
+              <span className="ml-2 inline-block align-middle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                DEMO
+              </span>
+            )}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {IS_DEMO
+              ? "โหมดเดโม — ฐานข้อมูลแยกสำหรับทดลองใช้งานทุกบทบาท"
+              : "เพื่อประสบการณ์การช้อปปิ้งที่ดีที่สุด"}
+          </p>
         </div>
         
         <form onSubmit={handleCredentialsLogin} className="space-y-4">
@@ -131,6 +164,41 @@ export default function LoginPage() {
         <p className="text-center text-sm text-muted-foreground">
           ยังไม่มีบัญชีใช่ไหม? <a href="/register" className="underline hover:text-primary">สมัครสมาชิก</a>
         </p>
+
+        {IS_DEMO && (
+          <div className="pt-4 border-t space-y-2">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider text-center">
+              Fast Login (Demo)
+            </p>
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-full"
+              disabled={loading}
+              onClick={handleFastDemoCustomer}
+            >
+              เข้าสู่ระบบด่วน — Customer (Demo)
+            </Button>
+          </div>
+        )}
+
+        <div className="pt-4 border-t space-y-2">
+          <p className="text-xs text-muted-foreground text-center">สลับไปหน้าเข้าสู่ระบบบทบาทอื่น</p>
+          <div className="grid grid-cols-2 gap-2">
+            <a
+              href={`${STAFF_PORTAL_URL}/login`}
+              className="text-center text-xs font-medium py-2 px-3 rounded-md border hover:bg-accent transition-colors"
+            >
+              Staff Portal ↗
+            </a>
+            <a
+              href={`${ADMIN_PORTAL_URL}/login`}
+              className="text-center text-xs font-medium py-2 px-3 rounded-md border hover:bg-accent transition-colors"
+            >
+              Admin Portal ↗
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );

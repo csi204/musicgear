@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "musicgear-demo-inventory-svc",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "QSTASH_URL": "https://qstash-us-east-1.upstash.io",
+    "NOTIFICATION_SVC_URL": "https://musicgear-demo-notification-svc.cafe-translate.workers.dev",
+    "REPORT_SVC_URL": "https://musicgear-demo-report-svc.cafe-translate.workers.dev",
+    "PRODUCT_SVC_URL": "https://musicgear-demo-product-svc.cafe-translate.workers.dev"
+  },
+  "services": [
+    {
+      "binding": "PRODUCT_SVC",
+      "service": "musicgear-demo-product-svc"
+    }
+  ]
+}

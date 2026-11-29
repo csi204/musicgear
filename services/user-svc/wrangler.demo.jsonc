@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "musicgear-demo-user-svc",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-21",
+  "define": {
+    "import.meta.url": "\"file:///worker\""
+  },
+  "rules": [
+    {
+      "type": "CompiledWasm",
+      "globs": [
+        "**/*.wasm"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "KINDE_DOMAIN": "https://musicgear.kinde.com",
+    "KINDE_M2M_CLIENT_ID": "e3315944b8d34ba4b8f94cca134a32e0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "musicgear-demo-auth-svc",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-21",
+  "vars": {
+    "KINDE_DOMAIN": "https://musicgear.kinde.com",
+    "KINDE_CLIENT_ID": "ed22eb113b904bec84191ea3486b9722",
+    "AUTH_CALLBACK_URI": "https://musicgear-demo-api-gateway.cafe-translate.workers.dev/auth/callback",
+    "ALLOWED_REDIRECT_ORIGINS": "https://musicgear-demo-web.cafe-translate.workers.dev,https://musicgear-demo-admin.cafe-translate.workers.dev,https://musicgear-demo-staff.cafe-translate.workers.dev",
+    "PORTAL_WEB_URL": "https://musicgear-demo-web.cafe-translate.workers.dev",
+    "PORTAL_ADMIN_URL": "https://musicgear-demo-admin.cafe-translate.workers.dev",
+    "PORTAL_STAFF_URL": "https://musicgear-demo-staff.cafe-translate.workers.dev"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "musicgear-demo-product-svc",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "QSTASH_URL": "https://qstash-us-east-1.upstash.io",
+    "INVENTORY_SVC_URL": "https://musicgear-demo-inventory-svc.cafe-translate.workers.dev"
+  }
+}

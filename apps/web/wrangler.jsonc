@@ -14,6 +14,8 @@
 	"vars": {
 		"NEXT_PUBLIC_AUTH_URL": "https://musicgear-api-gateway.thunderwolf2209.workers.dev",
 		"NEXT_PUBLIC_API_URL": "https://musicgear-api-gateway.thunderwolf2209.workers.dev",
+		"NEXT_PUBLIC_KINDE_ISSUER_URL": "https://musicgear.kinde.com",
+		"NEXT_PUBLIC_KINDE_CLIENT_ID": "ed22eb113b904bec84191ea3486b9722",
 		"AUTH_URL": "https://musicgear-web.thunderwolf2209.workers.dev",
 		"NEXTAUTH_URL": "https://musicgear-web.thunderwolf2209.workers.dev",
 		"NEXT_PRIVATE_MINIMAL_MODE": "1"

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "musicgear-demo-payment-svc",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "services": [
+    {
+      "binding": "ORDER_SVC",
+      "service": "musicgear-demo-order-svc"
+    },
+    {
+      "binding": "PRODUCT_SVC",
+      "service": "musicgear-demo-product-svc"
+    }
+  ]
+}

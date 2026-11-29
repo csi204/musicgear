@@ -1,0 +1,22 @@
+{
+  "name": "musicgear-demo-admin",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "keep_names": false,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "vars": {
+    "NEXT_PUBLIC_DEMO_MODE": "true",
+    "NEXT_PUBLIC_AUTH_URL": "https://musicgear-demo-api-gateway.cafe-translate.workers.dev",
+    "NEXT_PUBLIC_API_URL": "https://musicgear-demo-api-gateway.cafe-translate.workers.dev",
+    "AUTH_URL": "https://musicgear-demo-admin.cafe-translate.workers.dev",
+    "NEXTAUTH_URL": "https://musicgear-demo-admin.cafe-translate.workers.dev",
+    "NEXT_PRIVATE_MINIMAL_MODE": "1"
+  }
+}

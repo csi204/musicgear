@@ -7,12 +7,16 @@ github page: [GitHub Page](https://csi204.github.io/musicgear/)
 
 ---
 
-## 🔐 บัญชีทดสอบระบบ (Test Accounts)
+## 🔐 บัญชีทดสอบระบบ (Test / Demo Accounts)
 
-| Role | Email | Password |
-|---|---|---|
-| **Staff** | `staff@musicgear.com` | `password123` |
-| **Admin** | `admin@musicgear.com` | `password123` |
+- **Live** (`NEXT_PUBLIC_DEMO_MODE=false`): ไม่มีปุ่ม Fast Login — กรอกรหัสด้านล่างหรือใช้ลิงก์สลับ Portal (`Customer / Staff / Admin`) บนหน้า Login
+- **Demo** (`NEXT_PUBLIC_DEMO_MODE=true`): มีป้าย `DEMO` + ปุ่ม Fast Login 1 คลิกทุก Portal บนฐานข้อมูล NeonDB Branch แยกต่างหาก
+
+| Role | Email | Password | Portal |
+|---|---|---|---|
+| **Customer** | `customer@musicgear.com` | `password123` | Storefront (`/login`) |
+| **Staff** | `staff@musicgear.com` | `password123` | Staff Portal (`/login`) |
+| **Admin** | `admin@musicgear.com` | `password123` | Admin Portal (`/login`) |
 
 ---
 

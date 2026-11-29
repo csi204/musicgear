@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "musicgear-demo-api-gateway",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-20",
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
+  "services": [
+    {
+      "binding": "AUTH_SVC",
+      "service": "musicgear-demo-auth-svc"
+    },
+    {
+      "binding": "USER_SVC",
+      "service": "musicgear-demo-user-svc"
+    },
+    {
+      "binding": "PRODUCT_SVC",
+      "service": "musicgear-demo-product-svc"
+    },
+    {
+      "binding": "PAYMENT_SVC",
+      "service": "musicgear-demo-payment-svc"
+    },
+    {
+      "binding": "ORDER_SVC",
+      "service": "musicgear-demo-order-svc"
+    },
+    {
+      "binding": "CART_SVC",
+      "service": "musicgear-demo-cart-svc"
+    },
+    {
+      "binding": "NOTIFICATION_SVC",
+      "service": "musicgear-demo-notification-svc"
+    },
+    {
+      "binding": "REPORT_SVC",
+      "service": "musicgear-demo-report-svc"
+    },
+    {
+      "binding": "INVENTORY_SVC",
+      "service": "musicgear-demo-inventory-svc"
+    }
+  ]
+}
