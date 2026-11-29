@@ -7,6 +7,15 @@ github page: [GitHub Page](https://csi204.github.io/musicgear/)
 
 ---
 
+## 🔐 บัญชีทดสอบระบบ (Test Accounts)
+
+| Role | Email | Password |
+|---|---|---|
+| **Staff** | `staff@musicgear.com` | `password123` |
+| **Admin** | `admin@musicgear.com` | `password123` |
+
+---
+
 ## 📚 สารบัญ
 
 1. [Contributors](#-contributors)
