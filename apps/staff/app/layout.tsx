@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google"
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ToastProvider } from "@/components/toast-provider"
+import { DemoTour } from "@workspace/ui/components/demo-tour"
 import { cn } from "@workspace/ui/lib/utils";
 
 const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" })
@@ -30,7 +31,10 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            {children}
+            {process.env.NEXT_PUBLIC_DEMO_MODE === "true" && <DemoTour portal="staff" />}
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

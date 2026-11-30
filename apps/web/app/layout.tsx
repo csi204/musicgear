@@ -7,6 +7,7 @@ import { cn } from "@workspace/ui/lib/utils";
 import { cookies } from "next/headers";
 import { SyncToken } from "@/components/sync-token";
 import { ToastContainer } from "@/components/toast";
+import { DemoTour } from "@workspace/ui/components/demo-tour";
 
 const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -62,6 +63,7 @@ export default async function RootLayout({
         <ThemeProvider defaultTheme="light" enableSystem={false}>
           <CartProvider>
             {children}
+            {process.env.NEXT_PUBLIC_DEMO_MODE === "true" && <DemoTour portal="web" />}
           </CartProvider>
         </ThemeProvider>
       </body>
