@@ -382,21 +382,28 @@ const FLOWS: TourFlow[] = [
 ];
 
 function getInitialLang(): TourLang {
+  if (typeof window === 'undefined') return 'th';
   try {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved === 'th' || saved === 'en') return saved;
   } catch {}
-  return typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('th')
+  return typeof navigator !== 'undefined' &&
+    typeof navigator.language === 'string' &&
+    navigator.language.toLowerCase().startsWith('th')
     ? 'th'
     : 'en';
 }
 
 export function DemoTour({ portal }: { portal: PortalKind }) {
-  const [lang, setLang] = useState<TourLang>(getInitialLang);
+  const [lang, setLang] = useState<TourLang>('th');
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<PortalTab>(portal);
   const driverRef = useRef<ReturnType<typeof driver> | null>(null);
   const activeFlowRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    setLang(getInitialLang());
+  }, []);
 
   const visibleFlows = useMemo(
     () => (activeTab === 'all' ? FLOWS : FLOWS.filter((f) => f.portal === activeTab)),
